@@ -1,0 +1,154 @@
+.progress-section-container {
+  position: relative;
+  min-height: 400vh;
+  display: flex;
+  flex-direction: row;
+  padding: 2rem;
+  width: 95%;
+  margin: 0 auto;
+  max-width: 1600px;
+}
+
+.progress-content-container {
+  flex: 1;
+  max-width: 700px;
+}
+
+.progress-step {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease;
+  width: 100%;
+  max-width: 650px;
+  margin: 0 auto;
+}
+
+.progress-step.active {
+  opacity: 1;
+}
+
+.progress-step-content {
+  padding: 2rem;
+  border-radius: 8px;
+}
+
+.progress-step-content h2 {
+  font-size: var(--font-size-base);
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.progress-step-content h3 {
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.progress-step-content p {
+  line-height: 1.6;
+  font-size: var(--font-size-sm);
+}
+
+.progress-step-number {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.progress-charts-container {
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+  flex: 1;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.progress-charts-container {
+  position: sticky;
+  top: 2rem;
+  height: fit-content;
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .progress-charts-container {
+    position: sticky;
+    /* top: 10%; */
+    width: 100%;
+    height: 60vh;
+    margin: 0;
+    z-index: 1;
+    padding: 0 1rem; /* Add some padding on mobile */
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 1224px) {
+  .progress-section-container {
+    /* Keep flex display to maintain the overlapping behavior */
+    display: flex;
+    flex-direction: column-reverse; /* Chart on bottom, content on top */
+    padding: 1rem;
+    width: 100%;
+    min-height: 100vh; /* Adjust as needed */
+    /* top: 10%; */
+  }
+
+  .progress-content-container {
+    /* Remove pointer events so scrolling passes through to the page */
+    pointer-events: none;
+    max-width: 100%;
+    z-index: 2; /* Ensure text is above chart */
+  }
+
+  .progress-step {
+    min-height: 100vh; /* Full viewport height for each step */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 50vh; /* Add space between steps */
+    pointer-events: auto; /* Re-enable pointer events for the content */
+  }
+
+  .progress-step-content {
+    background-color: rgba(
+      255,
+      255,
+      255,
+      0.95
+    ); /* Semi-transparent background */
+    border: 2px solid #333;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  .progress-charts-container {
+    position: sticky;
+    top: 20%; /* Adjust vertical position */
+    width: 100%;
+    height: 50vh; /* Adjust height as needed */
+    margin: 0;
+    z-index: 1; /* Below text content */
+  }
+}

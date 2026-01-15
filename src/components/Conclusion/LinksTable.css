@@ -1,0 +1,52 @@
+/* Evo2LinksTable.css */
+
+.links-table-container {
+  margin: 0 auto;
+  overflow-x: auto;
+  max-width: 500px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+.links-table-container table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  margin-bottom: 15px;
+}
+
+.links-table-container thead {
+  border-bottom: 0px solid #ccc;
+}
+
+.links-table-container th {
+  font-weight: bold;
+  text-align: left;
+  padding: 6px 4px;
+  color: var(--text-color);
+  text-transform: uppercase;
+  font-size: var(--body-font-size);
+}
+
+.links-table-container td {
+  padding: 4px 4px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+/* Make the first column stronger */
+.links-table-container td:first-child {
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .links-table-container {
+    font-size: 10px;
+  }
+
+  .links-table-container th,
+  .links-table-container td {
+    padding: 3px 2px;
+  }
+}
